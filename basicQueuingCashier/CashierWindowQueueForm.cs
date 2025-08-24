@@ -11,9 +11,12 @@ using System.Windows.Forms;
 
 namespace basicQueuingCashier
 {
+
     public partial class CashierWindowQueueForm : Form
     {
         Timer timer = new Timer();
+
+        private CustomerView updatingForm;
         public  CashierWindowQueueForm()
         {
             InitializeComponent();
@@ -21,6 +24,9 @@ namespace basicQueuingCashier
             timer.Interval = (1 * 1000);
             timer.Tick += new EventHandler(timer1_Tick); 
             timer.Start();
+
+            updatingForm = new CustomerView();
+            updatingForm.Show();
         }
 
         private void btnRefresh_Click(object sender, EventArgs e)
@@ -35,6 +41,7 @@ namespace basicQueuingCashier
             {
                 listCashierQueue.Items.Add(obj.ToString());
             }
+
         }
 
         private void btnNext_Click(object sender, EventArgs e)
@@ -43,11 +50,13 @@ namespace basicQueuingCashier
             if (listCashierQueue.Items.Count > 0)
             {
                 string remove = CashierClass.CashierQueue.Dequeue();
+                updatingForm.UpdateNowServing(remove);
                 DisplayCashierQueue(CashierClass.CashierQueue);
+
             }
             else 
             {
-                MessageBox.Show("nothing to remove", "Error", MessageBoxButtons.OK);
+                MessageBox.Show("there's nothing on queue", "Error", MessageBoxButtons.OK);
             }
         }
 
